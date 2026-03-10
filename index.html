@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-Puzzle Solver — AI Search Algorithms</title>
+  <meta name="description" content="Interactive 8-puzzle game solved by 11 AI search algorithms: BFS, DFS, A*, IDDFS, UCS, Bidirectional, Depth-Limited, Heuristic, Hill Climbing, Greedy, and Best-First Search.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="header">
+  <h1>🧩 8-Puzzle Solver</h1>
+  <p>Explore 11 AI search algorithms on the classic sliding tile puzzle</p>
+</div>
+
+<div class="app-container">
+
+  <!-- ========== LEFT COLUMN ========== -->
+  <div class="left-column">
+
+    <!-- Puzzle Board -->
+    <div class="card puzzle-wrapper">
+      <div class="card-title">Puzzle Board</div>
+      <div class="puzzle-board" id="puzzle-board">
+        <!-- tiles rendered by JS -->
+      </div>
+      <div id="status-message" class="status-message"></div>
+      <div class="controls">
+        <button class="btn btn-primary" id="btn-shuffle" onclick="handleShuffle()">🔀 Shuffle</button>
+        <button class="btn" id="btn-reset" onclick="handleReset()">↩️ Reset</button>
+      </div>
+    </div>
+
+    <!-- Goal State -->
+    <div class="card" style="text-align:center;">
+      <div class="card-title">Goal State</div>
+      <div class="goal-display">
+        <div class="goal-cell">1</div><div class="goal-cell">2</div><div class="goal-cell">3</div>
+        <div class="goal-cell">4</div><div class="goal-cell">5</div><div class="goal-cell">6</div>
+        <div class="goal-cell">7</div><div class="goal-cell">8</div><div class="goal-cell empty-cell">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== RIGHT COLUMN ========== -->
+  <div class="right-column">
+
+    <!-- Algorithm Selector -->
+    <div class="card">
+      <div class="card-title">Select Algorithm</div>
+      <div class="select-wrapper">
+        <select id="algo-select"></select>
+      </div>
+      <div class="controls" style="margin-top:14px;">
+        <button class="btn btn-success" id="btn-solve" onclick="handleSolve()">▶️ Solve</button>
+        <button class="btn btn-primary" id="btn-compare" onclick="handleCompareAll()">📊 Compare All</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card" id="stats-card" style="display:none;">
+      <div class="card-title" id="stats-algo-name">Statistics</div>
+      <div class="stats-grid">
+        <div class="stat-item" id="stat-steps">
+          <div class="stat-value" id="stat-steps-val">—</div>
+          <div class="stat-label">Steps</div>
+        </div>
+        <div class="stat-item" id="stat-nodes">
+          <div class="stat-value" id="stat-nodes-val">—</div>
+          <div class="stat-label">Nodes Explored</div>
+        </div>
+        <div class="stat-item" id="stat-time">
+          <div class="stat-value" id="stat-time-val">—</div>
+          <div class="stat-label">Time (ms)</div>
+        </div>
+        <div class="stat-item" id="stat-optimal">
+          <div class="stat-value" id="stat-optimal-val">—</div>
+          <div class="stat-label">Optimal</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Solution Replay -->
+    <div class="card" id="replay-card" style="display:none;">
+      <div class="card-title">Solution Replay</div>
+      <div class="replay-controls">
+        <button class="btn" onclick="replayFirst()">⏮</button>
+        <button class="btn" onclick="replayPrev()">◀</button>
+        <button class="btn btn-primary" id="btn-play" onclick="toggleAutoPlay()">▶ Play</button>
+        <button class="btn" onclick="replayNext()">▶</button>
+        <button class="btn" onclick="replayLast()">⏭</button>
+        <span class="step-counter" id="step-counter">0 / 0</span>
+      </div>
+      <div class="speed-control">
+        <label>Speed</label>
+        <input type="range" id="speed-slider" min="50" max="800" value="300" step="50">
+      </div>
+      <div class="move-list" id="move-list"></div>
+    </div>
+  </div>
+
+  <!-- ========== COMPARISON TABLE (full width) ========== -->
+  <div class="comparison-wrapper card" id="comparison-card" style="display:none;">
+    <div class="card-title">Algorithm Comparison</div>
+    <div style="overflow-x:auto;">
+      <table class="comparison-table" id="comparison-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Algorithm</th>
+            <th>Steps</th>
+            <th>Nodes Explored</th>
+            <th>Time (ms)</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="comparison-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script src="puzzle.js"></script>
+<script src="algorithms.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
